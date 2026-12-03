@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Areas under the Standard Normal Distribution | StatsLG</title>
+<meta content="STA210U Areas under the Standard Normal Distribution — reference table" name="description"/>
+<link href="/favicon.ico" rel="icon"/>
+<link href="/style/bctcstyle.css" rel="stylesheet"/>
+<style>
+:root {--kctcs-blue:#00467f;--kctcs-gold:#e7a614;--ink:#182e43;--border:#d6e2ed;--paper:#ffffff;--bg:#f3f7fb;}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.5}
+.wrap{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);max-width:1540px;gap:22px;margin:0 auto;padding:20px;align-items:start;box-sizing:border-box}
+.wrap>main{min-width:0;max-width:100%;padding:0;background:transparent}
+.wrap>.sidebar{min-width:0}
+.page-head{background:linear-gradient(120deg,#00467f,#075c9c);color:white;padding:25px 28px 23px;border-radius:14px;box-shadow:0 6px 22px rgba(11,56,89,.12)}
+.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.82;margin:0 0 5px}
+.page-head h1{color:#fff!important;font-size:clamp(1.45rem,2.3vw,2rem);line-height:1.23;margin:4px 0 10px}
+.page-head .deck{margin:0;color:#eaf3ff;font-size:1rem;max-width:750px}
+.crumbs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 13px;font-size:.9rem}
+.crumbs a{color:#00467f;font-weight:650;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.other-link{margin-top:13px;display:inline-block;border:1px solid #bdd9f1;border-radius:8px;padding:7px 12px;color:white;text-decoration:none;font-size:.91rem;font-weight:600;background:rgba(255,255,255,.12)}
+.other-link:hover{background:rgba(255,255,255,.22);color:white}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;box-shadow:0 3px 15px rgba(31,75,113,.06);padding:21px 23px;margin-top:16px}
+.panel h2{color:#00467f;font-size:1.15rem;margin:0 0 9px}
+.panel p{margin:.3rem 0 .65rem}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,365px);gap:20px;align-items:center}
+.source-intro{font-size:1.04rem;line-height:1.6}
+.equation{color:#00467f;font-size:1.2rem;margin:14px 0 0;overflow-x:auto;max-width:100%}
+.equation math{font-size:1.2rem}
+.curve-card{border:1px solid #dbe7f1;background:#f8fbff;border-radius:12px;padding:6px 9px;text-align:center}
+.bell-curve{width:100%;height:auto;display:block}
+.graph-note{font-size:.77rem;color:#536b81;margin:-4px 0 4px!important}
+.lookup-panel{border-left:4px solid var(--kctcs-gold)}
+.lookup-panel h2{margin-bottom:6px}
+.lookup-caption{color:#526b7d;font-size:.91rem}
+.lookup-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:12px}
+.lookup-form label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:.9rem;color:#28445e}
+.lookup-form input,.lookup-form select{appearance:auto;border:1px solid #a9c0d3;border-radius:8px;padding:9px 11px;min-height:42px;background:#fff;color:#172c40;font:inherit;min-width:115px;box-sizing:border-box}
+.lookup-form input:focus,.lookup-form select:focus{outline:3px solid #b9d8f3;outline-offset:1px}
+.lookup-form .lookup-btn{background:#00467f;color:white;border:0;border-radius:8px;font-weight:750;min-height:42px;padding:9px 19px;cursor:pointer;font:inherit}
+.lookup-form .lookup-btn:hover{background:#00345f}
+.lookup-result{margin-top:12px!important;padding:10px 13px;border-radius:8px;border:1px solid #d7e5ef;background:#f5f9fc;min-height:1.5em;font-size:.94rem;color:#284760}
+.lookup-result strong{color:#00467f}
+.table-panel{padding:0;overflow:hidden}
+.table-heading{padding:18px 21px 11px}
+.table-heading h2{margin:0}
+.table-heading p{margin:6px 0 0;color:#546d80;font-size:.92rem}
+.table-scroll{overflow:auto;max-height:75vh;overscroll-behavior:contain;border-top:1px solid var(--border)}
+.stat-table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:720px;font-variant-numeric:tabular-nums lining-nums;font-size:clamp(.77rem,.95vw,.93rem);background:#fff;line-height:1.32}
+.stat-table th,.stat-table td{padding:8px 7px;text-align:center;border-right:1px solid #e3eaf0;border-bottom:1px solid #e3eaf0;white-space:nowrap}
+.stat-table th:last-child,.stat-table td:last-child{border-right:0}
+.stat-table thead th{position:sticky;top:0;background:var(--kctcs-blue);color:#fff;z-index:5;font-weight:750;letter-spacing:.01em}
+.stat-table tbody th{position:sticky;left:0;z-index:3;background:#ebf3fa;color:#00467f;font-weight:750;box-shadow:1px 0 #cbdae5}
+.stat-table thead th:first-child{left:0;z-index:7;min-width:73px}
+.stat-table tbody tr:nth-child(even) td{background:#f5f8fb}
+.stat-table tbody tr:hover td{background:#e9f3fb}
+.stat-table tbody tr.row-selected td{background:#f0f6fc}
+.stat-table tbody tr.row-selected th{background:#dbeaf7}
+.stat-table td.is-match{background:#fff0b7!important;box-shadow:inset 0 0 0 2px #c48c0d;color:#182e43;font-weight:800;position:relative;z-index:1}
+.stat-table thead th.col-selected{background:#b27c08;color:white}
+.stat-table tbody td{cursor:pointer}
+.stat-table tbody td:focus-visible{outline:3px solid #b27c08;outline-offset:-3px}
+.stat-table--t{min-width:640px}
+.stat-table--t thead tr:first-child th{top:0;height:34px;box-sizing:border-box}
+.stat-table--t thead tr:nth-child(2) th{top:34px}
+.stat-table--t thead th[rowspan]{vertical-align:middle}
+.stat-table--t thead th i{font-family:Georgia,serif;font-size:1.1em}
+.stat-table--z{min-width:735px}
+.table-foot{padding:11px 21px 16px;font-size:.86rem;color:#536b80;background:#fbfdff;border-top:1px solid #edf1f5}
+footer.page-footer{padding:20px 0 12px;color:#688093;font-size:.85rem}
+.sidebar-fallback{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.sidebar-fallback a{display:block;color:#00467f;padding:6px 2px}
+.sidebar-fallback strong{display:block;color:#00467f;margin-bottom:4px}
+@media (max-width:920px){.wrap{grid-template-columns:1fr;padding:13px;gap:13px}.wrap>.sidebar{display:none}.intro-grid{grid-template-columns:minmax(0,1fr) minmax(180px,260px)}}
+@media (max-width:610px){.page-head{padding:19px 17px}.panel{padding:16px}.intro-grid{grid-template-columns:1fr}.curve-card{max-width:365px;width:100%;box-sizing:border-box;margin:auto}.table-panel{padding:0}.table-heading{padding:16px}.table-scroll{max-height:70vh}.stat-table th,.stat-table td{padding:8px 9px}.lookup-form{gap:10px}.lookup-form label{flex:1 1 128px}.lookup-form input,.lookup-form select{width:100%}}
+@media print{body{background:white}.wrap{display:block;max-width:none;padding:0}.wrap>.sidebar,.lookup-panel,.crumbs,.other-link,.page-footer{display:none!important}.page-head{background:white;color:#111;box-shadow:none;padding:8px 0;border-radius:0}.page-head h1{color:#111!important}.page-head .deck,.page-head .eyebrow{color:#222}.panel{border:0;box-shadow:none;margin:0;padding:10px 0}.table-scroll{overflow:visible;max-height:none;border-top:0}.stat-table{font-size:10px;min-width:0}.stat-table th,.stat-table td{padding:3px 4px}.stat-table thead th{background:#ddd!important;color:#111!important;position:static}.stat-table tbody th{position:static}.stat-table td.is-match{box-shadow:none!important}.curve-card{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}}
+
+/* Strong, persistent intersection highlighting for table lookups. */
+.stat-table tbody td.col-selected:not(.is-match){background:#fff2d0!important}
+.stat-table tbody tr.row-selected td:not(.is-match){background:#deedfa!important}
+.stat-table tbody tr.row-selected th{background:#b9d9f2!important;color:#003c70!important}
+.stat-table thead th.col-selected{background:#a97300!important;color:#fff!important}
+.stat-table tbody td.is-match{background:#ffdc63!important;color:#172c40!important;font-weight:850!important;outline:3px solid #8f6200;outline-offset:-3px;box-shadow:inset 0 0 0 2px #fff6d4!important;position:relative;z-index:2}
+.table-selection{display:block;margin:10px 0 0;padding:8px 11px;border-left:4px solid #d69b0c;border-radius:5px;background:#fff6dc;color:#173953;font-weight:700;font-size:.93rem}
+.table-selection[hidden]{display:none}
+.table-panel{scroll-margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside aria-label="Site navigation" class="sidebar" data-include="/partials/sidebar.html"></aside>
+<main id="main">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/">StatsLG</a><span aria-hidden="true">/</span><a href="/STA210U/index.html">STA210U Notes</a><span aria-hidden="true">/</span><span>z Table</span></nav>
+<header class="page-head"><p class="eyebrow">STA210U · Reference Tables</p><h1>Areas under the Standard Normal Distribution</h1>
+<p class="deck">Standard normal distribution — areas from 0 to z</p>
+<a class="other-link" href="tdist.html">View t-distribution critical values</a></header>
+<section aria-label="Distribution reference illustration" class="panel">
+<div class="intro-grid"><div><p class="source-intro">The following table gives the areas under<br class="desktop-break"/> the standard normal curve from 0 to <i>z</i>.</p>
+<div aria-label="Standard normal density function" class="equation">
+<math display="block"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn><mi>π</mi></msqrt></mfrac><mo>·</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></msup></math>
+</div></div>
+<div class="curve-card"><svg aria-label="Area under the standard normal curve between 0 and z" class="bell-curve" role="img" viewbox="0 0 430 195" xmlns="http://www.w3.org/2000/svg">
+<title>Area under the standard normal curve between 0 and z</title>
+<path d="M214.50,148.00 L214.50,28.00 L215.12,28.01 L215.73,28.04 L216.35,28.10 L216.96,28.18 L217.58,28.28 L218.19,28.40 L218.81,28.55 L219.42,28.71 L220.04,28.90 L220.65,29.11 L221.27,29.34 L221.88,29.60 L222.50,29.87 L223.11,30.17 L223.73,30.48 L224.34,30.82 L224.96,31.18 L225.57,31.56 L226.19,31.96 L226.81,32.38 L227.42,32.82 L228.04,33.28 L228.65,33.76 L229.27,34.26 L229.88,34.77 L230.50,35.31 L231.11,35.86 L231.73,36.44 L232.34,37.03 L232.96,37.63 L233.57,38.26 L234.19,38.90 L234.80,39.56 L235.42,40.23 L236.03,40.92 L236.65,41.62 L237.26,42.34 L237.88,43.08 L238.50,43.82 L239.11,44.59 L239.73,45.36 L240.34,46.15 L240.96,46.95 L241.57,47.77 L242.19,48.59 L242.80,49.43 L243.42,50.28 L244.03,51.14 L244.65,52.01 L245.26,52.89 L245.88,53.78 L246.49,54.68 L247.11,55.58 L247.72,56.50 L248.34,57.42 L248.95,58.35 L249.57,59.29 L250.19,60.23 L250.80,61.18 L251.42,62.13 L252.03,63.10 L252.65,64.06 L253.26,65.03 L253.88,66.00 L254.49,66.98 L255.11,67.96 L255.72,68.95 L256.34,69.93 L256.95,70.92 L257.57,71.91 L258.18,72.90 L258.80,73.89 L259.41,74.89 L260.03,75.88 L260.64,76.87 L261.26,77.86 L261.88,78.85 L262.49,79.84 L263.11,80.83 L263.72,81.82 L264.34,82.80 L264.95,83.78 L265.57,84.76 L266.18,85.73 L266.80,86.70 L267.41,87.67 L268.03,88.63 L268.64,89.59 L269.26,90.54 L269.87,91.49 L270.49,92.43 L271.10,93.37 L271.72,94.30 L272.33,95.23 L272.95,96.15 L273.56,97.06 L274.18,97.97 L274.80,98.87 L275.41,99.76 L276.03,100.64 L276.64,101.52 L277.26,102.39 L277.87,103.25 L278.49,104.10 L279.10,104.95 L279.72,105.78 L280.33,106.61 L280.95,107.43 L281.56,108.24 L282.18,109.04 L282.18,148.00 Z" fill="#f2b641" fill-opacity="0.84" stroke="none"></path>
+<path d="M25.00,147.98 L26.18,147.98 L27.37,147.98 L28.55,147.98 L29.74,147.97 L30.92,147.97 L32.11,147.97 L33.29,147.96 L34.47,147.96 L35.66,147.95 L36.84,147.95 L38.03,147.94 L39.21,147.94 L40.40,147.93 L41.58,147.92 L42.77,147.91 L43.95,147.91 L45.13,147.90 L46.32,147.88 L47.50,147.87 L48.69,147.86 L49.87,147.85 L51.06,147.83 L52.24,147.81 L53.42,147.80 L54.61,147.77 L55.79,147.75 L56.98,147.73 L58.16,147.70 L59.35,147.68 L60.53,147.64 L61.72,147.61 L62.90,147.58 L64.08,147.54 L65.27,147.49 L66.45,147.45 L67.64,147.40 L68.82,147.35 L70.01,147.29 L71.19,147.23 L72.38,147.16 L73.56,147.09 L74.74,147.01 L75.93,146.93 L77.11,146.84 L78.30,146.74 L79.48,146.64 L80.67,146.53 L81.85,146.41 L83.03,146.28 L84.22,146.14 L85.40,146.00 L86.59,145.84 L87.77,145.68 L88.96,145.50 L90.14,145.31 L91.33,145.11 L92.51,144.90 L93.69,144.67 L94.88,144.43 L96.06,144.17 L97.25,143.90 L98.43,143.61 L99.62,143.31 L100.80,142.99 L101.98,142.64 L103.17,142.28 L104.35,141.90 L105.54,141.50 L106.72,141.08 L107.91,140.63 L109.09,140.17 L110.28,139.67 L111.46,139.16 L112.64,138.61 L113.83,138.04 L115.01,137.45 L116.20,136.82 L117.38,136.17 L118.57,135.48 L119.75,134.77 L120.93,134.02 L122.12,133.25 L123.30,132.44 L124.49,131.60 L125.67,130.72 L126.86,129.81 L128.04,128.87 L129.23,127.89 L130.41,126.87 L131.59,125.82 L132.78,124.73 L133.96,123.60 L135.15,122.44 L136.33,121.25 L137.52,120.01 L138.70,118.74 L139.88,117.43 L141.07,116.08 L142.25,114.70 L143.44,113.28 L144.62,111.83 L145.81,110.34 L146.99,108.82 L148.18,107.27 L149.36,105.68 L150.54,104.06 L151.73,102.41 L152.91,100.73 L154.10,99.02 L155.28,97.29 L156.47,95.53 L157.65,93.75 L158.83,91.94 L160.02,90.11 L161.20,88.27 L162.39,86.41 L163.57,84.54 L164.76,82.65 L165.94,80.76 L167.12,78.85 L168.31,76.94 L169.49,75.03 L170.68,73.12 L171.86,71.22 L173.05,69.32 L174.23,67.42 L175.42,65.54 L176.60,63.67 L177.78,61.82 L178.97,59.99 L180.15,58.19 L181.34,56.40 L182.52,54.65 L183.71,52.93 L184.89,51.25 L186.07,49.60 L187.26,47.99 L188.44,46.43 L189.63,44.92 L190.81,43.45 L192.00,42.03 L193.18,40.67 L194.37,39.37 L195.55,38.13 L196.73,36.95 L197.92,35.84 L199.10,34.79 L200.29,33.81 L201.47,32.90 L202.66,32.06 L203.84,31.30 L205.03,30.62 L206.21,30.01 L207.39,29.48 L208.58,29.03 L209.76,28.66 L210.95,28.37 L212.13,28.17 L213.32,28.04 L214.50,28.00 L215.68,28.04 L216.87,28.17 L218.05,28.37 L219.24,28.66 L220.42,29.03 L221.61,29.48 L222.79,30.01 L223.97,30.62 L225.16,31.30 L226.34,32.06 L227.53,32.90 L228.71,33.81 L229.90,34.79 L231.08,35.84 L232.27,36.95 L233.45,38.13 L234.63,39.37 L235.82,40.67 L237.00,42.03 L238.19,43.45 L239.37,44.92 L240.56,46.43 L241.74,47.99 L242.92,49.60 L244.11,51.25 L245.29,52.93 L246.48,54.65 L247.66,56.40 L248.85,58.19 L250.03,59.99 L251.22,61.82 L252.40,63.67 L253.58,65.54 L254.77,67.42 L255.95,69.32 L257.14,71.22 L258.32,73.12 L259.51,75.03 L260.69,76.94 L261.88,78.85 L263.06,80.76 L264.24,82.65 L265.43,84.54 L266.61,86.41 L267.80,88.27 L268.98,90.11 L270.17,91.94 L271.35,93.75 L272.53,95.53 L273.72,97.29 L274.90,99.02 L276.09,100.73 L277.27,102.41 L278.46,104.06 L279.64,105.68 L280.82,107.27 L282.01,108.82 L283.19,110.34 L284.38,111.83 L285.56,113.28 L286.75,114.70 L287.93,116.08 L289.12,117.43 L290.30,118.74 L291.48,120.01 L292.67,121.25 L293.85,122.44 L295.04,123.60 L296.22,124.73 L297.41,125.82 L298.59,126.87 L299.78,127.89 L300.96,128.87 L302.14,129.81 L303.33,130.72 L304.51,131.60 L305.70,132.44 L306.88,133.25 L308.07,134.02 L309.25,134.77 L310.43,135.48 L311.62,136.17 L312.80,136.82 L313.99,137.45 L315.17,138.04 L316.36,138.61 L317.54,139.16 L318.73,139.67 L319.91,140.17 L321.09,140.63 L322.28,141.08 L323.46,141.50 L324.65,141.90 L325.83,142.28 L327.02,142.64 L328.20,142.99 L329.38,143.31 L330.57,143.61 L331.75,143.90 L332.94,144.17 L334.12,144.43 L335.31,144.67 L336.49,144.90 L337.68,145.11 L338.86,145.31 L340.04,145.50 L341.23,145.68 L342.41,145.84 L343.60,146.00 L344.78,146.14 L345.97,146.28 L347.15,146.41 L348.33,146.53 L349.52,146.64 L350.70,146.74 L351.89,146.84 L353.07,146.93 L354.26,147.01 L355.44,147.09 L356.62,147.16 L357.81,147.23 L358.99,147.29 L360.18,147.35 L361.36,147.40 L362.55,147.45 L363.73,147.49 L364.92,147.54 L366.10,147.58 L367.28,147.61 L368.47,147.64 L369.65,147.68 L370.84,147.70 L372.02,147.73 L373.21,147.75 L374.39,147.77 L375.57,147.80 L376.76,147.81 L377.94,147.83 L379.13,147.85 L380.31,147.86 L381.50,147.87 L382.68,147.88 L383.87,147.90 L385.05,147.91 L386.23,147.91 L387.42,147.92 L388.60,147.93 L389.79,147.94 L390.97,147.94 L392.16,147.95 L393.34,147.95 L394.53,147.96 L395.71,147.96 L396.89,147.97 L398.08,147.97 L399.26,147.97 L400.45,147.98 L401.63,147.98 L402.82,147.98 L404.00,147.98" fill="none" stroke="#00467f" stroke-linejoin="round" stroke-width="2.7"></path>
+<line stroke="#637b8f" stroke-width="1.3" x1="25" x2="404" y1="148" y2="148"></line>
+<line stroke="#64748b" x1="214.50" x2="214.50" y1="148" y2="155"></line><text fill="#44576d" font-size="13" text-anchor="middle" x="214.50" y="172">0</text><line stroke="#64748b" x1="282.18" x2="282.18" y1="148" y2="155"></line><text fill="#44576d" font-size="13" font-style="italic" text-anchor="middle" x="282.18" y="172">z</text>
+</svg><p class="graph-note">Highlighted: area from 0 to z</p></div></div></section>
+
+<section aria-labelledby="table-heading" class="panel table-panel">
+<div class="table-heading"><h2 id="table-heading">Areas under the Standard Normal Distribution</h2><p>Locate a row for the first decimal place and a column for the hundredths place. Tap a value to highlight it.</p><p aria-live="polite" class="table-selection" hidden="" id="table-selection"></p></div>
+<div aria-label="Scrollable z-distribution table" class="table-scroll" role="region" tabindex="0">
+<table class="stat-table stat-table--z" id="data-table">
+<caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Areas under the Standard Normal Distribution</caption>
+<thead><tr><th scope="col">z</th><th data-col="0" scope="col">.00</th><th data-col="1" scope="col">.01</th><th data-col="2" scope="col">.02</th><th data-col="3" scope="col">.03</th><th data-col="4" scope="col">.04</th><th data-col="5" scope="col">.05</th><th data-col="6" scope="col">.06</th><th data-col="7" scope="col">.07</th><th data-col="8" scope="col">.08</th><th data-col="9" scope="col">.09</th></tr></thead>
+<tbody>
+<tr data-key="0.0"><th scope="row">0.0</th><td data-col="0" title="z = 0.00">.0000</td><td data-col="1" title="z = 0.01">.0040</td><td data-col="2" title="z = 0.02">.0080</td><td data-col="3" title="z = 0.03">.0120</td><td data-col="4" title="z = 0.04">.0160</td><td data-col="5" title="z = 0.05">.0199</td><td data-col="6" title="z = 0.06">.0239</td><td data-col="7" title="z = 0.07">.0279</td><td data-col="8" title="z = 0.08">.0319</td><td data-col="9" title="z = 0.09">.0359</td></tr>
+<tr data-key="0.1"><th scope="row">0.1</th><td data-col="0" title="z = 0.10">.0398</td><td data-col="1" title="z = 0.11">.0438</td><td data-col="2" title="z = 0.12">.0478</td><td data-col="3" title="z = 0.13">.0517</td><td data-col="4" title="z = 0.14">.0557</td><td data-col="5" title="z = 0.15">.0596</td><td data-col="6" title="z = 0.16">.0636</td><td data-col="7" title="z = 0.17">.0675</td><td data-col="8" title="z = 0.18">.0714</td><td data-col="9" title="z = 0.19">.0754</td></tr>
+<tr data-key="0.2"><th scope="row">0.2</th><td data-col="0" title="z = 0.20">.0793</td><td data-col="1" title="z = 0.21">.0832</td><td data-col="2" title="z = 0.22">.0871</td><td data-col="3" title="z = 0.23">.0910</td><td data-col="4" title="z = 0.24">.0948</td><td data-col="5" title="z = 0.25">.0987</td><td data-col="6" title="z = 0.26">.1026</td><td data-col="7" title="z = 0.27">.1064</td><td data-col="8" title="z = 0.28">.1103</td><td data-col="9" title="z = 0.29">.1141</td></tr>
+<tr data-key="0.3"><th scope="row">0.3</th><td data-col="0" title="z = 0.30">.1179</td><td data-col="1" title="z = 0.31">.1217</td><td data-col="2" title="z = 0.32">.1255</td><td data-col="3" title="z = 0.33">.1293</td><td data-col="4" title="z = 0.34">.1331</td><td data-col="5" title="z = 0.35">.1368</td><td data-col="6" title="z = 0.36">.1406</td><td data-col="7" title="z = 0.37">.1443</td><td data-col="8" title="z = 0.38">.1480</td><td data-col="9" title="z = 0.39">.1517</td></tr>
+<tr data-key="0.4"><th scope="row">0.4</th><td data-col="0" title="z = 0.40">.1554</td><td data-col="1" title="z = 0.41">.1591</td><td data-col="2" title="z = 0.42">.1628</td><td data-col="3" title="z = 0.43">.1664</td><td data-col="4" title="z = 0.44">.1700</td><td data-col="5" title="z = 0.45">.1736</td><td data-col="6" title="z = 0.46">.1772</td><td data-col="7" title="z = 0.47">.1808</td><td data-col="8" title="z = 0.48">.1844</td><td data-col="9" title="z = 0.49">.1879</td></tr>
+<tr data-key="0.5"><th scope="row">0.5</th><td data-col="0" title="z = 0.50">.1915</td><td data-col="1" title="z = 0.51">.1950</td><td data-col="2" title="z = 0.52">.1985</td><td data-col="3" title="z = 0.53">.2019</td><td data-col="4" title="z = 0.54">.2054</td><td data-col="5" title="z = 0.55">.2088</td><td data-col="6" title="z = 0.56">.2123</td><td data-col="7" title="z = 0.57">.2157</td><td data-col="8" title="z = 0.58">.2190</td><td data-col="9" title="z = 0.59">.2224</td></tr>
+<tr data-key="0.6"><th scope="row">0.6</th><td data-col="0" title="z = 0.60">.2258</td><td data-col="1" title="z = 0.61">.2291</td><td data-col="2" title="z = 0.62">.2324</td><td data-col="3" title="z = 0.63">.2357</td><td data-col="4" title="z = 0.64">.2389</td><td data-col="5" title="z = 0.65">.2422</td><td data-col="6" title="z = 0.66">.2454</td><td data-col="7" title="z = 0.67">.2486</td><td data-col="8" title="z = 0.68">.2518</td><td data-col="9" title="z = 0.69">.2549</td></tr>
+<tr data-key="0.7"><th scope="row">0.7</th><td data-col="0" title="z = 0.70">.2580</td><td data-col="1" title="z = 0.71">.2612</td><td data-col="2" title="z = 0.72">.2642</td><td data-col="3" title="z = 0.73">.2673</td><td data-col="4" title="z = 0.74">.2704</td><td data-col="5" title="z = 0.75">.2734</td><td data-col="6" title="z = 0.76">.2764</td><td data-col="7" title="z = 0.77">.2794</td><td data-col="8" title="z = 0.78">.2823</td><td data-col="9" title="z = 0.79">.2852</td></tr>
+<tr data-key="0.8"><th scope="row">0.8</th><td data-col="0" title="z = 0.80">.2881</td><td data-col="1" title="z = 0.81">.2910</td><td data-col="2" title="z = 0.82">.2939</td><td data-col="3" title="z = 0.83">.2967</td><td data-col="4" title="z = 0.84">.2996</td><td data-col="5" title="z = 0.85">.3023</td><td data-col="6" title="z = 0.86">.3051</td><td data-col="7" title="z = 0.87">.3078</td><td data-col="8" title="z = 0.88">.3106</td><td data-col="9" title="z = 0.89">.3133</td></tr>
+<tr data-key="0.9"><th scope="row">0.9</th><td data-col="0" title="z = 0.90">.3159</td><td data-col="1" title="z = 0.91">.3186</td><td data-col="2" title="z = 0.92">.3212</td><td data-col="3" title="z = 0.93">.3238</td><td data-col="4" title="z = 0.94">.3264</td><td data-col="5" title="z = 0.95">.3289</td><td data-col="6" title="z = 0.96">.3315</td><td data-col="7" title="z = 0.97">.3340</td><td data-col="8" title="z = 0.98">.3365</td><td data-col="9" title="z = 0.99">.3389</td></tr>
+<tr data-key="1.0"><th scope="row">1.0</th><td data-col="0" title="z = 1.00">.3413</td><td data-col="1" title="z = 1.01">.3438</td><td data-col="2" title="z = 1.02">.3461</td><td data-col="3" title="z = 1.03">.3485</td><td data-col="4" title="z = 1.04">.3508</td><td data-col="5" title="z = 1.05">.3531</td><td data-col="6" title="z = 1.06">.3554</td><td data-col="7" title="z = 1.07">.3577</td><td data-col="8" title="z = 1.08">.3599</td><td data-col="9" title="z = 1.09">.3621</td></tr>
+<tr data-key="1.1"><th scope="row">1.1</th><td data-col="0" title="z = 1.10">.3643</td><td data-col="1" title="z = 1.11">.3665</td><td data-col="2" title="z = 1.12">.3686</td><td data-col="3" title="z = 1.13">.3708</td><td data-col="4" title="z = 1.14">.3729</td><td data-col="5" title="z = 1.15">.3749</td><td data-col="6" title="z = 1.16">.3770</td><td data-col="7" title="z = 1.17">.3790</td><td data-col="8" title="z = 1.18">.3810</td><td data-col="9" title="z = 1.19">.3830</td></tr>
+<tr data-key="1.2"><th scope="row">1.2</th><td data-col="0" title="z = 1.20">.3849</td><td data-col="1" title="z = 1.21">.3869</td><td data-col="2" title="z = 1.22">.3888</td><td data-col="3" title="z = 1.23">.3907</td><td data-col="4" title="z = 1.24">.3925</td><td data-col="5" title="z = 1.25">.3944</td><td data-col="6" title="z = 1.26">.3962</td><td data-col="7" title="z = 1.27">.3980</td><td data-col="8" title="z = 1.28">.3997</td><td data-col="9" title="z = 1.29">.4015</td></tr>
+<tr data-key="1.3"><th scope="row">1.3</th><td data-col="0" title="z = 1.30">.4032</td><td data-col="1" title="z = 1.31">.4049</td><td data-col="2" title="z = 1.32">.4066</td><td data-col="3" title="z = 1.33">.4082</td><td data-col="4" title="z = 1.34">.4099</td><td data-col="5" title="z = 1.35">.4115</td><td data-col="6" title="z = 1.36">.4131</td><td data-col="7" title="z = 1.37">.4147</td><td data-col="8" title="z = 1.38">.4162</td><td data-col="9" title="z = 1.39">.4177</td></tr>
+<tr data-key="1.4"><th scope="row">1.4</th><td data-col="0" title="z = 1.40">.4192</td><td data-col="1" title="z = 1.41">.4207</td><td data-col="2" title="z = 1.42">.4222</td><td data-col="3" title="z = 1.43">.4236</td><td data-col="4" title="z = 1.44">.4251</td><td data-col="5" title="z = 1.45">.4265</td><td data-col="6" title="z = 1.46">.4279</td><td data-col="7" title="z = 1.47">.4292</td><td data-col="8" title="z = 1.48">.4306</td><td data-col="9" title="z = 1.49">.4319</td></tr>
+<tr data-key="1.5"><th scope="row">1.5</th><td data-col="0" title="z = 1.50">.4332</td><td data-col="1" title="z = 1.51">.4345</td><td data-col="2" title="z = 1.52">.4357</td><td data-col="3" title="z = 1.53">.4370</td><td data-col="4" title="z = 1.54">.4382</td><td data-col="5" title="z = 1.55">.4394</td><td data-col="6" title="z = 1.56">.4406</td><td data-col="7" title="z = 1.57">.4418</td><td data-col="8" title="z = 1.58">.4429</td><td data-col="9" title="z = 1.59">.4441</td></tr>
+<tr data-key="1.6"><th scope="row">1.6</th><td data-col="0" title="z = 1.60">.4452</td><td data-col="1" title="z = 1.61">.4463</td><td data-col="2" title="z = 1.62">.4474</td><td data-col="3" title="z = 1.63">.4484</td><td data-col="4" title="z = 1.64">.4495</td><td data-col="5" title="z = 1.65">.4505</td><td data-col="6" title="z = 1.66">.4515</td><td data-col="7" title="z = 1.67">.4525</td><td data-col="8" title="z = 1.68">.4535</td><td data-col="9" title="z = 1.69">.4545</td></tr>
+<tr data-key="1.7"><th scope="row">1.7</th><td data-col="0" title="z = 1.70">.4554</td><td data-col="1" title="z = 1.71">.4564</td><td data-col="2" title="z = 1.72">.4573</td><td data-col="3" title="z = 1.73">.4582</td><td data-col="4" title="z = 1.74">.4591</td><td data-col="5" title="z = 1.75">.4599</td><td data-col="6" title="z = 1.76">.4608</td><td data-col="7" title="z = 1.77">.4616</td><td data-col="8" title="z = 1.78">.4625</td><td data-col="9" title="z = 1.79">.4633</td></tr>
+<tr data-key="1.8"><th scope="row">1.8</th><td data-col="0" title="z = 1.80">.4641</td><td data-col="1" title="z = 1.81">.4649</td><td data-col="2" title="z = 1.82">.4656</td><td data-col="3" title="z = 1.83">.4664</td><td data-col="4" title="z = 1.84">.4671</td><td data-col="5" title="z = 1.85">.4678</td><td data-col="6" title="z = 1.86">.4686</td><td data-col="7" title="z = 1.87">.4693</td><td data-col="8" title="z = 1.88">.4699</td><td data-col="9" title="z = 1.89">.4706</td></tr>
+<tr data-key="1.9"><th scope="row">1.9</th><td data-col="0" title="z = 1.90">.4713</td><td data-col="1" title="z = 1.91">.4719</td><td data-col="2" title="z = 1.92">.4726</td><td data-col="3" title="z = 1.93">.4732</td><td data-col="4" title="z = 1.94">.4738</td><td data-col="5" title="z = 1.95">.4744</td><td data-col="6" title="z = 1.96">.4750</td><td data-col="7" title="z = 1.97">.4756</td><td data-col="8" title="z = 1.98">.4761</td><td data-col="9" title="z = 1.99">.4767</td></tr>
+<tr data-key="2.0"><th scope="row">2.0</th><td data-col="0" title="z = 2.00">.4772</td><td data-col="1" title="z = 2.01">.4778</td><td data-col="2" title="z = 2.02">.4783</td><td data-col="3" title="z = 2.03">.4788</td><td data-col="4" title="z = 2.04">.4793</td><td data-col="5" title="z = 2.05">.4798</td><td data-col="6" title="z = 2.06">.4803</td><td data-col="7" title="z = 2.07">.4808</td><td data-col="8" title="z = 2.08">.4812</td><td data-col="9" title="z = 2.09">.4817</td></tr>
+<tr data-key="2.1"><th scope="row">2.1</th><td data-col="0" title="z = 2.10">.4821</td><td data-col="1" title="z = 2.11">.4826</td><td data-col="2" title="z = 2.12">.4830</td><td data-col="3" title="z = 2.13">.4834</td><td data-col="4" title="z = 2.14">.4838</td><td data-col="5" title="z = 2.15">.4842</td><td data-col="6" title="z = 2.16">.4846</td><td data-col="7" title="z = 2.17">.4850</td><td data-col="8" title="z = 2.18">.4854</td><td data-col="9" title="z = 2.19">.4857</td></tr>
+<tr data-key="2.2"><th scope="row">2.2</th><td data-col="0" title="z = 2.20">.4861</td><td data-col="1" title="z = 2.21">.4864</td><td data-col="2" title="z = 2.22">.4868</td><td data-col="3" title="z = 2.23">.4871</td><td data-col="4" title="z = 2.24">.4875</td><td data-col="5" title="z = 2.25">.4878</td><td data-col="6" title="z = 2.26">.4881</td><td data-col="7" title="z = 2.27">.4884</td><td data-col="8" title="z = 2.28">.4887</td><td data-col="9" title="z = 2.29">.4890</td></tr>
+<tr data-key="2.3"><th scope="row">2.3</th><td data-col="0" title="z = 2.30">.4893</td><td data-col="1" title="z = 2.31">.4896</td><td data-col="2" title="z = 2.32">.4898</td><td data-col="3" title="z = 2.33">.4901</td><td data-col="4" title="z = 2.34">.4904</td><td data-col="5" title="z = 2.35">.4906</td><td data-col="6" title="z = 2.36">.4909</td><td data-col="7" title="z = 2.37">.4911</td><td data-col="8" title="z = 2.38">.4913</td><td data-col="9" title="z = 2.39">.4916</td></tr>
+<tr data-key="2.4"><th scope="row">2.4</th><td data-col="0" title="z = 2.40">.4918</td><td data-col="1" title="z = 2.41">.4920</td><td data-col="2" title="z = 2.42">.4922</td><td data-col="3" title="z = 2.43">.4925</td><td data-col="4" title="z = 2.44">.4927</td><td data-col="5" title="z = 2.45">.4929</td><td data-col="6" title="z = 2.46">.4931</td><td data-col="7" title="z = 2.47">.4932</td><td data-col="8" title="z = 2.48">.4934</td><td data-col="9" title="z = 2.49">.4936</td></tr>
+<tr data-key="2.5"><th scope="row">2.5</th><td data-col="0" title="z = 2.50">.4938</td><td data-col="1" title="z = 2.51">.4940</td><td data-col="2" title="z = 2.52">.4941</td><td data-col="3" title="z = 2.53">.4943</td><td data-col="4" title="z = 2.54">.4945</td><td data-col="5" title="z = 2.55">.4946</td><td data-col="6" title="z = 2.56">.4948</td><td data-col="7" title="z = 2.57">.4949</td><td data-col="8" title="z = 2.58">.4951</td><td data-col="9" title="z = 2.59">.4952</td></tr>
+<tr data-key="2.6"><th scope="row">2.6</th><td data-col="0" title="z = 2.60">.4953</td><td data-col="1" title="z = 2.61">.4955</td><td data-col="2" title="z = 2.62">.4956</td><td data-col="3" title="z = 2.63">.4957</td><td data-col="4" title="z = 2.64">.4959</td><td data-col="5" title="z = 2.65">.4960</td><td data-col="6" title="z = 2.66">.4961</td><td data-col="7" title="z = 2.67">.4962</td><td data-col="8" title="z = 2.68">.4963</td><td data-col="9" title="z = 2.69">.4964</td></tr>
+<tr data-key="2.7"><th scope="row">2.7</th><td data-col="0" title="z = 2.70">.4965</td><td data-col="1" title="z = 2.71">.4966</td><td data-col="2" title="z = 2.72">.4967</td><td data-col="3" title="z = 2.73">.4968</td><td data-col="4" title="z = 2.74">.4969</td><td data-col="5" title="z = 2.75">.4970</td><td data-col="6" title="z = 2.76">.4971</td><td data-col="7" title="z = 2.77">.4972</td><td data-col="8" title="z = 2.78">.4973</td><td data-col="9" title="z = 2.79">.4974</td></tr>
+<tr data-key="2.8"><th scope="row">2.8</th><td data-col="0" title="z = 2.80">.4974</td><td data-col="1" title="z = 2.81">.4975</td><td data-col="2" title="z = 2.82">.4976</td><td data-col="3" title="z = 2.83">.4977</td><td data-col="4" title="z = 2.84">.4977</td><td data-col="5" title="z = 2.85">.4978</td><td data-col="6" title="z = 2.86">.4979</td><td data-col="7" title="z = 2.87">.4979</td><td data-col="8" title="z = 2.88">.4980</td><td data-col="9" title="z = 2.89">.4981</td></tr>
+<tr data-key="2.9"><th scope="row">2.9</th><td data-col="0" title="z = 2.90">.4981</td><td data-col="1" title="z = 2.91">.4982</td><td data-col="2" title="z = 2.92">.4982</td><td data-col="3" title="z = 2.93">.4983</td><td data-col="4" title="z = 2.94">.4984</td><td data-col="5" title="z = 2.95">.4984</td><td data-col="6" title="z = 2.96">.4985</td><td data-col="7" title="z = 2.97">.4985</td><td data-col="8" title="z = 2.98">.4986</td><td data-col="9" title="z = 2.99">.4986</td></tr>
+<tr data-key="3.0"><th scope="row">3.0</th><td data-col="0" title="z = 3.00">.4987</td><td data-col="1" title="z = 3.01">.4987</td><td data-col="2" title="z = 3.02">.4987</td><td data-col="3" title="z = 3.03">.4988</td><td data-col="4" title="z = 3.04">.4988</td><td data-col="5" title="z = 3.05">.4989</td><td data-col="6" title="z = 3.06">.4989</td><td data-col="7" title="z = 3.07">.4989</td><td data-col="8" title="z = 3.08">.4990</td><td data-col="9" title="z = 3.09">.4990</td></tr>
+<tr data-key="3.1"><th scope="row">3.1</th><td data-col="0" title="z = 3.10">.4990</td><td data-col="1" title="z = 3.11">.4991</td><td data-col="2" title="z = 3.12">.4991</td><td data-col="3" title="z = 3.13">.4991</td><td data-col="4" title="z = 3.14">.4992</td><td data-col="5" title="z = 3.15">.4992</td><td data-col="6" title="z = 3.16">.4992</td><td data-col="7" title="z = 3.17">.4992</td><td data-col="8" title="z = 3.18">.4993</td><td data-col="9" title="z = 3.19">.4993</td></tr>
+<tr data-key="3.2"><th scope="row">3.2</th><td data-col="0" title="z = 3.20">.4993</td><td data-col="1" title="z = 3.21">.4993</td><td data-col="2" title="z = 3.22">.4994</td><td data-col="3" title="z = 3.23">.4994</td><td data-col="4" title="z = 3.24">.4994</td><td data-col="5" title="z = 3.25">.4994</td><td data-col="6" title="z = 3.26">.4994</td><td data-col="7" title="z = 3.27">.4995</td><td data-col="8" title="z = 3.28">.4995</td><td data-col="9" title="z = 3.29">.4995</td></tr>
+<tr data-key="3.3"><th scope="row">3.3</th><td data-col="0" title="z = 3.30">.4995</td><td data-col="1" title="z = 3.31">.4995</td><td data-col="2" title="z = 3.32">.4995</td><td data-col="3" title="z = 3.33">.4996</td><td data-col="4" title="z = 3.34">.4996</td><td data-col="5" title="z = 3.35">.4996</td><td data-col="6" title="z = 3.36">.4996</td><td data-col="7" title="z = 3.37">.4996</td><td data-col="8" title="z = 3.38">.4996</td><td data-col="9" title="z = 3.39">.4997</td></tr>
+<tr data-key="3.4"><th scope="row">3.4</th><td data-col="0" title="z = 3.40">.4997</td><td data-col="1" title="z = 3.41">.4997</td><td data-col="2" title="z = 3.42">.4997</td><td data-col="3" title="z = 3.43">.4997</td><td data-col="4" title="z = 3.44">.4997</td><td data-col="5" title="z = 3.45">.4997</td><td data-col="6" title="z = 3.46">.4997</td><td data-col="7" title="z = 3.47">.4997</td><td data-col="8" title="z = 3.48">.4997</td><td data-col="9" title="z = 3.49">.4998</td></tr>
+<tr data-key="3.5"><th scope="row">3.5</th><td data-col="0" title="z = 3.50">.4998</td><td data-col="1" title="z = 3.51">.4998</td><td data-col="2" title="z = 3.52">.4998</td><td data-col="3" title="z = 3.53">.4998</td><td data-col="4" title="z = 3.54">.4998</td><td data-col="5" title="z = 3.55">.4998</td><td data-col="6" title="z = 3.56">.4998</td><td data-col="7" title="z = 3.57">.4998</td><td data-col="8" title="z = 3.58">.4998</td><td data-col="9" title="z = 3.59">.4998</td></tr>
+<tr data-key="3.6"><th scope="row">3.6</th><td data-col="0" title="z = 3.60">.4998</td><td data-col="1" title="z = 3.61">.4998</td><td data-col="2" title="z = 3.62">.4999</td><td data-col="3" title="z = 3.63">.4999</td><td data-col="4" title="z = 3.64">.4999</td><td data-col="5" title="z = 3.65">.4999</td><td data-col="6" title="z = 3.66">.4999</td><td data-col="7" title="z = 3.67">.4999</td><td data-col="8" title="z = 3.68">.4999</td><td data-col="9" title="z = 3.69">.4999</td></tr>
+<tr data-key="3.7"><th scope="row">3.7</th><td data-col="0" title="z = 3.70">.4999</td><td data-col="1" title="z = 3.71">.4999</td><td data-col="2" title="z = 3.72">.4999</td><td data-col="3" title="z = 3.73">.4999</td><td data-col="4" title="z = 3.74">.4999</td><td data-col="5" title="z = 3.75">.4999</td><td data-col="6" title="z = 3.76">.4999</td><td data-col="7" title="z = 3.77">.4999</td><td data-col="8" title="z = 3.78">.4999</td><td data-col="9" title="z = 3.79">.4999</td></tr>
+<tr data-key="3.8"><th scope="row">3.8</th><td data-col="0" title="z = 3.80">.4999</td><td data-col="1" title="z = 3.81">.4999</td><td data-col="2" title="z = 3.82">.4999</td><td data-col="3" title="z = 3.83">.4999</td><td data-col="4" title="z = 3.84">.4999</td><td data-col="5" title="z = 3.85">.4999</td><td data-col="6" title="z = 3.86">.4999</td><td data-col="7" title="z = 3.87">.4999</td><td data-col="8" title="z = 3.88">.4999</td><td data-col="9" title="z = 3.89">.4999</td></tr>
+<tr data-key="3.9"><th scope="row">3.9</th><td data-col="0" title="z = 3.90">.5000</td><td data-col="1" title="z = 3.91">.5000</td><td data-col="2" title="z = 3.92">.5000</td><td data-col="3" title="z = 3.93">.5000</td><td data-col="4" title="z = 3.94">.5000</td><td data-col="5" title="z = 3.95">.5000</td><td data-col="6" title="z = 3.96">.5000</td><td data-col="7" title="z = 3.97">.5000</td><td data-col="8" title="z = 3.98">.5000</td><td data-col="9" title="z = 3.99">.5000</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<footer class="page-footer">StatsLG · STA210U · <a href="/STA210U/index.html">Return to course notes</a></footer>
+</main></div>
+<script>
+const BASE = '';
+(async function injectSidebar(){
+ const el=document.querySelector('[data-include]');if(!el)return;
+ let url=el.getAttribute('data-include')||'/partials/sidebar.html';
+ if(BASE&&url.startsWith('/'))url=BASE+url;
+ try{
+  const resp=await fetch(url,{cache:'no-cache'});if(!resp.ok)throw new Error(resp.statusText);
+  el.innerHTML=await resp.text();
+  const yr=el.querySelector('#yr');if(yr)yr.textContent=new Date().getFullYear();
+  const here=location.pathname.replace(/\/index\.html$/,'/');
+  el.querySelectorAll('.nav a[href]').forEach(a=>{
+   const target=new URL(a.getAttribute('href'),location.origin).pathname.replace(/\/index\.html$/,'/');
+   if(here===target||(target!=='/'&&here.startsWith(target)))a.classList.add('active');
+  });
+ }catch(err){
+  el.innerHTML='<div class="sidebar-fallback"><strong>StatsLG</strong><a href="/">Home</a><a href="/STA210U/index.html">STA210U Notes</a></div>';
+ }
+})();
+
+
+
+(function(){
+  const table = document.getElementById('data-table');
+  const selection = document.getElementById('table-selection');
+  if (!table) return;
+
+  function highlight(cell) {
+    const row = cell.closest('tr');
+    if (!row) return;
+    const column = Number(cell.dataset.col);
+    const body = table.tBodies[0];
+    table.querySelectorAll('.is-match,.row-selected,.col-selected').forEach(el => {
+      el.classList.remove('is-match','row-selected','col-selected');
+    });
+    table.querySelectorAll('[aria-selected="true"]').forEach(el => el.removeAttribute('aria-selected'));
+
+    row.classList.add('row-selected');
+    for (const r of body.rows) {
+      if (r.cells[column + 1]) r.cells[column + 1].classList.add('col-selected');
+    }
+    table.tHead.rows[0].cells[column + 1].classList.add('col-selected');
+    cell.classList.add('is-match');
+    cell.setAttribute('aria-selected', 'true');
+
+    if (selection) {
+      const z = Number(row.dataset.key) + column / 100;
+      selection.textContent = 'z = ' + z.toFixed(2) + ' · Area = ' + cell.textContent.trim();
+      selection.hidden = false;
+    }
+  }
+
+  table.tBodies[0].addEventListener('click', event => {
+    const cell = event.target.closest('td[data-col]');
+    if (cell && table.contains(cell)) highlight(cell);
+  });
+})();
+</script>
+</body></html>
