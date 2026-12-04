@@ -92,6 +92,7 @@
         title: "Section 1A",
         desc: "Intro to Statistics",
         file: "1A.html",
+        pdf: "1A.pdf",
         updated: "08-17-2026"
       },
       {
@@ -99,6 +100,7 @@
         title: "Section 1B",
         desc: "Intro to Sampling",
         file: "1B.html",
+        pdf: "1B.pdf",
         updated: "08-17-2026"
       },
       {
@@ -106,6 +108,7 @@
         title: "Section 1C",
         desc: "Conducting a Study",
         file: "1C.html",
+        pdf: "1C.pdf",
         updated: "08-19-2026"
       },
       {
@@ -113,6 +116,7 @@
         title: "Section 2A",
         desc: "Graphs for Univariate Data",
         file: "2A.html",
+        pdf: "2A.pdf",
         updated: "08-19-2026"
       },
       {
@@ -120,6 +124,7 @@
         title: "Section 2B",
         desc: "Numerical Descriptions for Univariate Data",
         file: "2B.html",
+        pdf: "2B.pdf",
         updated: "08-19-2026"
       },
       {
@@ -127,6 +132,7 @@
         title: "Section 2C",
         desc: "Bivariate Data",
         file: "2C.html",
+        pdf: "2C.pdf",
         updated: "08-19-2026"
       },
       {
@@ -134,6 +140,7 @@
         title: "Section 2D",
         desc: "Linear Regression and Correlation",
         file: "2D.html",
+        pdf: "2D.pdf",
         updated: "08-19-2026"
       },
       {
@@ -148,6 +155,7 @@
         title: "Section 3A",
         desc: "Probability",
         file: "3A.html",
+        pdf: "3A.pdf",
         updated: "2026-09-22"
       },
             {
@@ -155,6 +163,7 @@
         title: "Section 3B",
         desc: "Dichotomous Tests and Discrete Probability Distributions",
         file: "3B.html",
+        pdf: "3B.pdf",
         updated: "2026-09-22"
       },
             {
@@ -162,6 +171,7 @@
         title: "Section 3C",
         desc: "Continuous Probability Distributions",
         file: "3C.html",
+        pdf: "3C.pdf",
         updated: "2026-12-02"
       },
             {
@@ -169,6 +179,7 @@
         title: "Section 4A",
         desc: "Probability",
         file: "4A.html",
+        pdf: "4A.pdf",
         updated: "2026-12-02"
       },
             {
@@ -176,6 +187,7 @@
         title: "Section 4B",
         desc: "Probability",
         file: "4B.html",
+        pdf: "4B.pdf",
         updated: "2026-12-02"
       },
             {
@@ -183,6 +195,7 @@
         title: "Section 4C",
         desc: "Probability",
         file: "4C.html",
+        pdf: "4C.pdf",
         updated: "2026-12-02"
       },
             {
@@ -190,30 +203,46 @@
         title: "z-distribution Table",
         desc: "",
         file: "zdist.html",
+        pdf: "z-distribution.pdf",
         updated: "2026-12-02"
       }
     ];
 
     // ----- Render cards -----
-    const cards = document.getElementById('cards');
-    function render(list){
-      cards.innerHTML = "";
-      list.forEach(s => {
-        const card = document.createElement('article');
-        card.className = "card";
-        card.innerHTML = `
-          <h3>${s.title}</h3>
-          <p class="muted">${s.desc || ""}</p>
-          <div class="btns">
-            <a class="btn" href="${s.file}">Open</a>
-            <span class="muted" style="margin-left:8px;">Updated: ${s.updated || "—"}</span>
-          </div>
-        `;
-        cards.appendChild(card);
-      });
-    }
-    render(sections);
+const cards = document.getElementById('cards');
 
+function render(list){
+  cards.innerHTML = "";
+
+  list.forEach(s => {
+    const card = document.createElement('article');
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${s.title}</h3>
+      <p class="muted">${s.desc || ""}</p>
+
+      <div class="btns">
+        <a class="btn" href="${s.file}">Open</a>
+
+        ${s.pdf ? `
+          <a class="btn" href="${s.pdf}"
+             target="_blank" rel="noopener noreferrer">
+            PDF Notes
+          </a>
+        ` : ""}
+
+        <span class="muted" style="margin-left:8px;">
+          Updated: ${s.updated || "—"}
+        </span>
+      </div>
+    `;
+
+    cards.appendChild(card);
+  });
+}
+
+render(sections);
     // ----- Simple client-side filter -----
     document.getElementById('search').addEventListener('input', (e) => {
       const q = e.target.value.toLowerCase().trim();
